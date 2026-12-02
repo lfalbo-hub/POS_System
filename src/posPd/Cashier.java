@@ -11,7 +11,7 @@ public class Cashier {
 
 	public Cashier() {
 		number = "";
-		password = "";
+		password = "password";
 		person = new Person();
 		sessions = new ArrayList<Session>();
 	}
@@ -119,7 +119,7 @@ public class Cashier {
 	 * 
 	 * @param password
 	 */
-	public Boolean isAuthorized(String password) {
+	public boolean isAuthorized(String password) {
 		if(password == null || this.password == null) {
 			return false;
 		}

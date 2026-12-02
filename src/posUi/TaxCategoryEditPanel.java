@@ -80,7 +80,8 @@ public class TaxCategoryEditPanel extends JPanel {
 					btnDelete.setEnabled(true);
 				}
 				else {
-					btnEdit.setEnabled(false);	
+					btnEdit.setEnabled(false);
+					btnDelete.setEnabled(false);
 				}
 			}
 		});

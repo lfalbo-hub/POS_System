@@ -1,0 +1,201 @@
+package posUi;
+
+import javax.swing.JPanel;
+import javax.swing.JLabel;
+import java.awt.Font;
+import javax.swing.SwingConstants;
+
+import posPd.Item;
+import posPd.Sale;
+import posPd.SaleLineItem;
+import posPd.Session;
+import posPd.Store;
+
+import javax.swing.JTextField;
+import javax.swing.JList;
+import javax.swing.DefaultListModel;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JFrame;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+
+public class SaleEntryPanel extends JPanel {
+
+	private static final long serialVersionUID = 1L;
+	private JTextField itemField;
+	private JTextField quantityField;
+	private JTextField subTotalField;
+	private JTextField taxField;
+	private JTextField totalField;
+	private JTextField tenderedField;
+	private JTextField changeField;
+
+	private DefaultListModel<SaleLineItem> itemlistmodel;
+	private Sale currentSale = new Sale();
+	
+	/**
+	 * Create the panel.
+	 * @param startingCash 
+	 * @param selectedRegister 
+	 * @param selectedCashier 
+	 */
+	public SaleEntryPanel(JFrame currentFrame, Store theStore, Session newSession) {	
+		setLayout(null);
+		//List
+		
+		itemlistmodel = new DefaultListModel<SaleLineItem>();
+		JList<SaleLineItem> Itemlist = new JList<SaleLineItem>(itemlistmodel);
+		Itemlist.setBounds(18, 130, 311, 118);
+		add(Itemlist);
+		
+		//Check Box
+		
+		JCheckBox taxfreechckbx = new JCheckBox("Tax Free");
+		taxfreechckbx.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+			
+			}
+		});
+		taxfreechckbx.setBounds(350, 56, 128, 23);
+		add(taxfreechckbx);
+		
+		//Buttons
+		
+		JButton btnPayment = new JButton("Payment");
+		btnPayment.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+			
+			}
+		});
+		btnPayment.setBounds(28, 260, 117, 29);
+		add(btnPayment);
+		
+		JButton btnCompleteSale = new JButton("Complete Sale");
+		btnCompleteSale.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+			
+			}
+		});
+		btnCompleteSale.setBounds(182, 260, 117, 29);
+		add(btnCompleteSale);
+		
+		JButton btnCancelSale = new JButton("Cancel Sale");
+		btnCancelSale.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+			
+			}
+		});
+		btnCancelSale.setBounds(28, 298, 117, 29);
+		add(btnCancelSale);
+		
+		JButton btnEndSession = new JButton("End Session");
+		btnEndSession.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+			
+			}
+		});
+		btnEndSession.setBounds(182, 298, 117, 29);
+		add(btnEndSession);
+		
+		//Text Fields
+		
+		itemField = new JTextField();
+		itemField.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+					try {
+						theStore.findItemForUPC(itemField.getText());
+					} catch (Exception e1) {
+						e1.printStackTrace();
+					}
+
+			}
+		});
+		itemField.setBounds(62, 97, 130, 26);
+		add(itemField);
+		itemField.setColumns(10);
+		
+		quantityField = new JTextField();
+		quantityField.setBounds(273, 97, 61, 26);
+		add(quantityField);
+		quantityField.setColumns(10);
+		
+		subTotalField = new JTextField();
+		subTotalField.setBounds(408, 125, 70, 26);
+		add(subTotalField);
+		subTotalField.setColumns(10);
+		
+		taxField = new JTextField();
+		taxField.setColumns(10);
+		taxField.setBounds(408, 153, 70, 26);
+		add(taxField);
+		
+		totalField = new JTextField();
+		totalField.setColumns(10);
+		totalField.setBounds(408, 185, 70, 26);
+		add(totalField);
+		
+		tenderedField = new JTextField();
+		tenderedField.setColumns(10);
+		tenderedField.setBounds(408, 255, 70, 26);
+		add(tenderedField);
+		
+		changeField = new JTextField();
+		changeField.setColumns(10);
+		changeField.setBounds(408, 283, 70, 26);
+		add(changeField);
+		
+		// Labels
+		
+		JLabel lblCashier = new JLabel("Cashier : " + newSession.getCashier());
+		lblCashier.setBounds(18, 17, 140, 16);
+		add(lblCashier);
+		
+		JLabel lblRegister = new JLabel("Register : " + newSession.getRegister());
+		lblRegister.setBounds(18, 38, 140, 16);
+		add(lblRegister);
+		
+		JLabel lblSale = new JLabel("Sale");
+		lblSale.setHorizontalAlignment(SwingConstants.CENTER);
+		lblSale.setFont(new Font("Lucida Grande", Font.PLAIN, 15));
+		lblSale.setBounds(182, 38, 61, 16);
+		add(lblSale);
+		
+		JLabel lblNewLabel = new JLabel("Item : ");
+		lblNewLabel.setBounds(18, 102, 61, 16);
+		add(lblNewLabel);
+		
+		JLabel lblQuantity = new JLabel("Quantity : ");
+		lblQuantity.setBounds(204, 102, 83, 16);
+		add(lblQuantity);
+		
+		JLabel lblSubTotal = new JLabel("SubTotal :");
+		lblSubTotal.setHorizontalAlignment(SwingConstants.RIGHT);
+		lblSubTotal.setBounds(327, 130, 77, 16);
+		add(lblSubTotal);
+		
+		JLabel lblTax = new JLabel("Tax :");
+		lblTax.setHorizontalAlignment(SwingConstants.RIGHT);
+		lblTax.setBounds(327, 158, 77, 16);
+		add(lblTax);
+		
+		JLabel lblTotal = new JLabel("Total :");
+		lblTotal.setHorizontalAlignment(SwingConstants.RIGHT);
+		lblTotal.setBounds(327, 190, 77, 16);
+		add(lblTotal);
+		
+		JLabel lblAmtTendered = new JLabel("Amt Tendered :");
+		lblAmtTendered.setHorizontalAlignment(SwingConstants.RIGHT);
+		lblAmtTendered.setBounds(300, 260, 104, 16);
+		add(lblAmtTendered);
+		
+		JLabel lblChange = new JLabel("Change :");
+		lblChange.setHorizontalAlignment(SwingConstants.RIGHT);
+		lblChange.setBounds(327, 288, 77, 16);
+		add(lblChange);
+		
+		btnEndSession.setEnabled(false);
+		btnCompleteSale.setEnabled(false);
+	}
+}

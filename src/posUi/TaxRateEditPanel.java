@@ -60,7 +60,7 @@ public class TaxRateEditPanel extends JPanel {
 				
 				tr.setTaxRate(new BigDecimal(txtTaxRateField.getText()));
 				
-				LocalDate newDate = LocalDate.parse(txtEffectiveDateField.getText(), DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+				LocalDate newDate = LocalDate.parse(txtEffectiveDateField.getText(), DateTimeFormatter.ofPattern("M/d/yyyy"));
 				
 				tr.setEffectiveDate(newDate);
 				
