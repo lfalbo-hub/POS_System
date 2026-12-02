@@ -84,6 +84,8 @@ public class PriceEditPanel extends JPanel {
 						i.addPrice(p);
 					}	
 				}	
+				
+				p.setPrice(new BigDecimal(txtPrice.getText()));
 							
 				currentFrame.getContentPane().removeAll();
 				currentFrame.getContentPane().add(parentPanel);

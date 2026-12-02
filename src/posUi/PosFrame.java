@@ -123,6 +123,10 @@ public class PosFrame extends JFrame {
 		mntmLogin.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				System.out.println("Login Clicked");
+				
+				getContentPane().removeAll();
+				getContentPane().add(new LoginPanel(currentFrame, theStore));
+				getContentPane().revalidate();
 			}
 		});
 		mnPOS.add(mntmLogin);

@@ -64,7 +64,7 @@ public class TaxRate implements Comparable<TaxRate> {
 	 * @param effectiveDate the effectiveDate to set
 	 */
 	public void setEffectiveDate(LocalDate effectiveDate) {
-		this.effectiveDate = effectiveDate;
+		//this.effectiveDate = effectiveDate;
 	}
 
 	public void setEffectiveDate(String effectiveDate) {

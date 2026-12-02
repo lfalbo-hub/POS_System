@@ -12,7 +12,6 @@ import posPd.TaxRate;
 import posPd.UPC;
 
 import javax.swing.JList;
-import javax.swing.ComboBoxModel;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.DefaultListModel;
 import javax.swing.JButton;
@@ -40,11 +39,9 @@ public class ItemEditPanel extends JPanel {
 	private DefaultListModel<Price> priceListModel;
 	private DefaultListModel<UPC> UPCListModel;
 	
-	
 	private JComboBox<TaxCategory> TaxCategoryBox;
 	private JList<Price> PriceList;
 	private JList<UPC> UPCList;
-
 	
 	private JButton UPCEditButton;
 	private JButton UPCAddButton;
@@ -59,23 +56,17 @@ public class ItemEditPanel extends JPanel {
 	public ItemEditPanel(JFrame currentFrame, Store aStore, Item i, boolean isAdd) {
 		addAncestorListener(new AncestorListener() {
 			public void ancestorAdded(AncestorEvent event) {
-				
-				TaxCategoryListModel = new DefaultComboBoxModel<TaxCategory>();
 				priceListModel = new DefaultListModel<Price>();
 				UPCListModel = new DefaultListModel<UPC>();
 				
-				TaxCategoryListModel.addAll(aStore.getTaxCategories().values());
 				priceListModel.addAll(i.getPrices());
 				UPCListModel.addAll(i.getuPCs());
 				
-				TaxCategoryBox.setModel(TaxCategoryListModel);
 				PriceList.setModel(priceListModel);
 				UPCList.setModel(UPCListModel);
 			}
-			public void ancestorMoved(AncestorEvent event) {
-			}
-			public void ancestorRemoved(AncestorEvent event) {
-			}
+			public void ancestorMoved(AncestorEvent event) {}
+			public void ancestorRemoved(AncestorEvent event) {}
 		});
 		setLayout(null);
 		
@@ -117,8 +108,8 @@ public class ItemEditPanel extends JPanel {
 					UPCDeleteButton.setEnabled(true);
 				}
 				else {
-					UPCEditButton.setEnabled(true);
-					UPCDeleteButton.setEnabled(true);
+					UPCEditButton.setEnabled(false);
+					UPCDeleteButton.setEnabled(false);
 				}
 				
 			}
@@ -189,7 +180,9 @@ public class ItemEditPanel extends JPanel {
 				System.out.println("Delete Clicked");
 				
 				aStore.removeUPC(UPCList.getSelectedValue());
-				//UPCList
+				i.removeUPC(UPCList.getSelectedValue());
+				UPCListModel.removeElement(UPCList.getSelectedValue());
+					
 			}
 		});
 		UPCDeleteButton.setBounds(396, 144, 72, 23);
@@ -235,8 +228,9 @@ public class ItemEditPanel extends JPanel {
 			public void actionPerformed(ActionEvent e) {
 				System.out.println("Delete Clicked");
 				
+				
 				i.removePrice(PriceList.getSelectedValue());
-				priceListModel.removeElement(PriceList.getSelectedValues());
+				priceListModel.removeElement(PriceList.getSelectedValue());
 				
 				currentFrame.revalidate();
 			}
@@ -253,7 +247,7 @@ public class ItemEditPanel extends JPanel {
 			public void actionPerformed(ActionEvent e) {
 				System.out.println("Save Clicked");
 				
-				TaxCategory tc = new TaxCategory();
+				TaxCategory tc = TaxCategoryBox.getItemAt(TaxCategoryBox.getSelectedIndex());
 				tc.setCategory(TaxCategoryBox.getSelectedItem().toString());
 				
 				i.setDescription(DescriptionField.getText());
@@ -305,10 +299,14 @@ public class ItemEditPanel extends JPanel {
 		
 		TaxCategoryListModel = new DefaultComboBoxModel<TaxCategory>();
 		TaxCategoryListModel.addAll(aStore.getTaxCategories().values());
-		TaxCategoryBox = new JComboBox<TaxCategory>();
+		TaxCategoryBox = new JComboBox<TaxCategory>(TaxCategoryListModel);
 		TaxCategoryBox.setBounds(135, 149, 148, 22);
 		add(TaxCategoryBox);
 
+		if (!isAdd && i.getTaxCategory() != null) {
+		    TaxCategoryBox.setSelectedItem(i.getTaxCategory());
+		}
+		
 		UPCEditButton.setEnabled(false);
 		PriceEditButton.setEnabled(false);
 		PriceDeleteButton.setEnabled(false);

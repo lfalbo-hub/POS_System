@@ -149,6 +149,7 @@ public class CashierEditPanel extends JPanel {
 					newCashier.getPerson().setZip(txtZip.getText());
 					newCashier.getPerson().setsSN(txtSSN.getText());
 					newCashier.getPerson().setPhone(txtPhone.getText());
+					newCashier.setPassword(txtPassword.getText());
 					
 					theStore.addCashier(newCashier);
 				}else {
@@ -160,6 +161,7 @@ public class CashierEditPanel extends JPanel {
 					c.getPerson().setZip(txtZip.getText());
 					c.getPerson().setsSN(txtSSN.getText());
 					c.getPerson().setPhone(txtPhone.getText());
+					c.setPassword(txtPassword.getText());
 				}
 				currentFrame.getContentPane().removeAll();
 				currentFrame.getContentPane().add(new CashierListPanel(currentFrame, theStore));

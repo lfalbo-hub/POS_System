@@ -56,8 +56,8 @@ public class ItemListPanel extends JPanel {
 					btnDelete.setEnabled(true);
 				}
 				else {
-					btnEdit.setEnabled(true);
-					btnDelete.setEnabled(true);
+					btnEdit.setEnabled(false);
+					btnDelete.setEnabled(false);
 				}
 				
 			}
