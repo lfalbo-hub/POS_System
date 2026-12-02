@@ -103,9 +103,12 @@ public class SaleEntryPanel extends JPanel {
 		itemField = new JTextField();
 		itemField.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				
+					SaleLineItem newsale = new SaleLineItem();
+					newsale.setSale(currentSale);
+					
 					try {
-						theStore.findItemForUPC(itemField.getText());
+						newsale.setItem(theStore.findItemForUPC(itemField.getText()));
+						itemlistmodel.addElement(newsale);
 					} catch (Exception e1) {
 						e1.printStackTrace();
 					}
