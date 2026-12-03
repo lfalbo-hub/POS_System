@@ -293,7 +293,7 @@ public class Store {
 		if(upc.getItem() != null) {
 			return upc.getItem();
 		}
-		
+
 		storeUpc = upcs.get(upc.getKey());
 		return (storeUpc != null) ? storeUpc.getItem() : null;
 	}
@@ -308,6 +308,15 @@ public class Store {
 		if (upcCode == null) {
 			return null;
 		}
+		
+		for(Item i : items.values()) {
+			for(UPC u : i.getuPCs()) {
+				if(u.getuPC().trim().equals(upcCode.trim())) {
+					return i;
+				}
+			}
+		}
+		
 		UPC storeUpc = upcs.get(upcCode);
 		return (storeUpc != null) ? storeUpc.getItem() : null;
 	}

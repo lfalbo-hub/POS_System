@@ -2,9 +2,12 @@ package posUi;
 
 import javax.swing.JPanel;
 import javax.swing.JLabel;
+
+import java.awt.Color;
 import java.awt.Font;
 import javax.swing.SwingConstants;
 
+import posPd.Item;
 import posPd.Sale;
 import posPd.SaleLineItem;
 import posPd.Session;
@@ -32,6 +35,8 @@ public class SaleEntryPanel extends JPanel {
 
 	private DefaultListModel<SaleLineItem> itemlistmodel;
 	private Sale currentSale = new Sale();
+	
+	private JLabel lblUpcError;
 	
 	/**
 	 * Create the panel.
@@ -102,9 +107,37 @@ public class SaleEntryPanel extends JPanel {
 		itemField = new JTextField();
 		itemField.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-					SaleLineItem newsale = new SaleLineItem(currentSale, theStore.findItemForUPC(itemField.getText()), quantityField.getText());
-					currentSale.addSaleLineItem(newsale);	
-					itemlistmodel.addElement(newsale);
+				Item errorItem;
+				Boolean hasError = false;
+				SaleLineItem newSale = new SaleLineItem();
+				String quantity = quantityField.getText().trim();
+				
+				lblUpcError.setVisible(false);
+				repaint();
+				
+				if(quantity.equals("")) {
+					newSale.setQuantity("1");
+				}
+				else {
+					newSale.setQuantity(quantityField.getText());
+				}
+				
+				newSale.setSale(currentSale);
+				errorItem = theStore.findItemForUPC(itemField.getText());
+				
+				if(errorItem != null) {
+					newSale.setItem(theStore.findItemForUPC(itemField.getText()));
+				}
+				else {
+					hasError = true;
+					lblUpcError.setVisible(true);
+				}
+						
+				if(hasError == true) {
+					return;
+				}
+				currentSale.addSaleLineItem(newSale);	
+				itemlistmodel.addElement(newSale);
 					
 			}
 		});
@@ -191,6 +224,12 @@ public class SaleEntryPanel extends JPanel {
 		lblChange.setBounds(327, 288, 77, 16);
 		add(lblChange);
 		
+		lblUpcError = new JLabel("Error: Invalid UPC");
+		lblUpcError.setForeground(new Color(255, 2, 0));
+		lblUpcError.setBounds(74, 75, 152, 16);
+		add(lblUpcError);
+		
+		lblUpcError.setVisible(false);
 		btnEndSession.setEnabled(false);
 		btnCompleteSale.setEnabled(false);
 	}
