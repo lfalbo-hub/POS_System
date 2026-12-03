@@ -5,7 +5,6 @@ import javax.swing.JLabel;
 import java.awt.Font;
 import javax.swing.SwingConstants;
 
-import posPd.Item;
 import posPd.Sale;
 import posPd.SaleLineItem;
 import posPd.Session;
@@ -104,7 +103,7 @@ public class SaleEntryPanel extends JPanel {
 		itemField.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 					SaleLineItem newsale = new SaleLineItem(currentSale, theStore.findItemForUPC(itemField.getText()), quantityField.getText());
-						
+					currentSale.addSaleLineItem(newsale);	
 					itemlistmodel.addElement(newsale);
 					
 			}
