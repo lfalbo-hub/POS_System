@@ -11,7 +11,7 @@ public class SaleLineItem {
 	private Item item;
 
 	public SaleLineItem() {
-		quantity = "";
+		quantity = "1";
 		sale = null;
 		item = null;
 	}

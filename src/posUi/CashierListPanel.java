@@ -60,7 +60,7 @@ public class CashierListPanel extends JPanel {
 		cashierList.setBounds(167, 56, 115, 130);
 		add(cashierList);
 		
-		JButton btnAdd = new JButton("Add");
+		btnAdd = new JButton("Add");
 		btnAdd.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				System.out.println("Add Clicked");

@@ -103,16 +103,10 @@ public class SaleEntryPanel extends JPanel {
 		itemField = new JTextField();
 		itemField.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-					SaleLineItem newsale = new SaleLineItem();
-					newsale.setSale(currentSale);
+					SaleLineItem newsale = new SaleLineItem(currentSale, theStore.findItemForUPC(itemField.getText()), quantityField.getText());
+						
+					itemlistmodel.addElement(newsale);
 					
-					try {
-						newsale.setItem(theStore.findItemForUPC(itemField.getText()));
-						itemlistmodel.addElement(newsale);
-					} catch (Exception e1) {
-						e1.printStackTrace();
-					}
-
 			}
 		});
 		itemField.setBounds(62, 97, 130, 26);
