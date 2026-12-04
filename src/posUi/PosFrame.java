@@ -14,6 +14,7 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import java.awt.Color;
 
 public class PosFrame extends JFrame {
 
@@ -159,12 +160,15 @@ public class PosFrame extends JFrame {
 		mnReports.add(mntmCashierSalesReport);
 
 		contentPane = new JPanel();
+		contentPane.setBackground(new Color(254, 255, 255));
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		contentPane.setLayout(new BorderLayout(0, 0));
 		setContentPane(contentPane);
 
 		getContentPane().removeAll();
-		getContentPane().add(new PosHomePanel(currentFrame, theStore));
+		PosHomePanel posHomePanel = new PosHomePanel(currentFrame, theStore);
+		posHomePanel.setBackground(new Color(254, 255, 255));
+		getContentPane().add(posHomePanel);
 		getContentPane().revalidate();
 	}
 

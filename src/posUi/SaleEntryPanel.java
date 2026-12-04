@@ -37,6 +37,7 @@ public class SaleEntryPanel extends JPanel {
 	private Sale currentSale = new Sale();
 	
 	JCheckBox taxfreechckbx;
+	Boolean hasError = false;
 	private JLabel lblUpcError;
 	
 	/**
@@ -74,7 +75,11 @@ public class SaleEntryPanel extends JPanel {
 		JButton btnPayment = new JButton("Payment");
 		btnPayment.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-			
+				if(!hasError) {
+					currentFrame.getContentPane().removeAll();
+					currentFrame.getContentPane().add(new PaymentPanel(currentFrame, theStore, currentSale));
+					currentFrame.getContentPane().revalidate();
+				}
 			}
 		});
 		btnPayment.setBounds(28, 260, 117, 29);
@@ -126,8 +131,8 @@ public class SaleEntryPanel extends JPanel {
 		itemField = new JTextField();
 		itemField.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				hasError = false;
 				Item errorItem;
-				Boolean hasError = false;
 				SaleLineItem newSale = new SaleLineItem();
 				String quantity = quantityField.getText().trim();
 				
@@ -146,7 +151,6 @@ public class SaleEntryPanel extends JPanel {
 				
 				if(errorItem != null) {
 					newSale.setItem(theStore.findItemForUPC(itemField.getText()));
-
 				}
 				else {
 					hasError = true;
@@ -156,6 +160,7 @@ public class SaleEntryPanel extends JPanel {
 				if(hasError == true) {
 					return;
 				}
+				
 				currentSale.addSaleLineItem(newSale);	
 				itemlistmodel.addElement(newSale);
 				subTotalField.setText(currentSale.calcSubTotal().toString());
