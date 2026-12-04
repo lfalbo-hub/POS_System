@@ -36,6 +36,7 @@ public class SaleEntryPanel extends JPanel {
 	private DefaultListModel<SaleLineItem> itemlistmodel;
 	private Sale currentSale = new Sale();
 	
+	JCheckBox taxfreechckbx;
 	private JLabel lblUpcError;
 	
 	/**
@@ -55,10 +56,14 @@ public class SaleEntryPanel extends JPanel {
 		
 		//Check Box
 		
-		JCheckBox taxfreechckbx = new JCheckBox("Tax Free");
+		taxfreechckbx = new JCheckBox("Tax Free");
 		taxfreechckbx.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-			
+				currentSale.setTaxFree(taxfreechckbx.isSelected());
+				
+				subTotalField.setText(currentSale.calcSubTotal().toString());
+				taxField.setText(currentSale.calcTax().toString());
+				totalField.setText(currentSale.calcTotal().toString());	
 			}
 		});
 		taxfreechckbx.setBounds(350, 56, 128, 23);
@@ -87,7 +92,21 @@ public class SaleEntryPanel extends JPanel {
 		JButton btnCancelSale = new JButton("Cancel Sale");
 		btnCancelSale.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-			
+				currentSale = new Sale();
+				
+				itemlistmodel.clear();
+				
+				subTotalField.setText("");
+				taxField.setText("");
+				totalField.setText("");	
+				itemField.setText("");
+				quantityField.setText("");
+				tenderedField.setText("");
+				changeField.setText("");
+				
+				taxfreechckbx.setSelected(false);
+				lblUpcError.setVisible(false);
+				btnCompleteSale.setEnabled(false);
 			}
 		});
 		btnCancelSale.setBounds(28, 298, 117, 29);
@@ -127,6 +146,7 @@ public class SaleEntryPanel extends JPanel {
 				
 				if(errorItem != null) {
 					newSale.setItem(theStore.findItemForUPC(itemField.getText()));
+
 				}
 				else {
 					hasError = true;
@@ -138,7 +158,12 @@ public class SaleEntryPanel extends JPanel {
 				}
 				currentSale.addSaleLineItem(newSale);	
 				itemlistmodel.addElement(newSale);
-					
+				subTotalField.setText(currentSale.calcSubTotal().toString());
+				taxField.setText(currentSale.calcTax().toString());
+				totalField.setText(currentSale.calcTotal().toString());	
+				
+				itemField.setText("");
+				quantityField.setText("");
 			}
 		});
 		itemField.setBounds(62, 97, 130, 26);
@@ -232,5 +257,6 @@ public class SaleEntryPanel extends JPanel {
 		lblUpcError.setVisible(false);
 		btnEndSession.setEnabled(false);
 		btnCompleteSale.setEnabled(false);
+		
 	}
 }
