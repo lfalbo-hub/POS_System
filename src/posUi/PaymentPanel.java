@@ -11,6 +11,8 @@ import javax.swing.JTextField;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import javax.swing.event.AncestorListener;
+import javax.swing.event.AncestorEvent;
 
 public class PaymentPanel extends JPanel {
 
@@ -24,26 +26,40 @@ public class PaymentPanel extends JPanel {
 	 * @param currentFrame 
 	 * @param currentSale 
 	 */
-	public PaymentPanel(JFrame currentFrame, Store theStore, Sale currentSale) {
+	public PaymentPanel(JFrame currentFrame, JPanel parentPanel, Store theStore, Sale currentSale) {
+		addAncestorListener(new AncestorListener() {
+			public void ancestorAdded(AncestorEvent event) {
+				 
+			}
+			public void ancestorMoved(AncestorEvent event) {
+			}
+			public void ancestorRemoved(AncestorEvent event) {
+			}
+		});
 		setLayout(null);
 		
 		// Text Fields
 		
 		PaymentField = new JTextField(currentSale.calcTotal().toString());
 		PaymentField.setBounds(32, 90, 130, 26);
-		add(PaymentField);
 		PaymentField.setColumns(10);
+		add(PaymentField);
+		PaymentField.setEditable(false);
 	
 		AmountTenderField = new JTextField(currentSale.calcAmtTendered().toString());
-		AmountTenderField.setColumns(10);
 		AmountTenderField.setBounds(32, 140, 130, 26);
+		AmountTenderField.setColumns(10);
 		add(AmountTenderField);
+		AmountTenderField.setEditable(false);
 		
 		// Buttons
 		
 		JButton btnCash = new JButton("Cash");
 		btnCash.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				currentFrame.getContentPane().removeAll();
+				currentFrame.getContentPane().add(new CashPaymentEntry(currentFrame, parentPanel, theStore, currentSale);
+				currentFrame.getContentPane().revalidate();	
 			}
 		});
 		btnCash.setBounds(36, 174, 117, 29);
@@ -68,6 +84,9 @@ public class PaymentPanel extends JPanel {
 		JButton btnPaymentComp = new JButton("Payment Complete");
 		btnPaymentComp.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				currentFrame.getContentPane().removeAll();
+				currentFrame.getContentPane().add(new CashPaymentEntry(currentFrame, theStore, currentSale));
+				currentFrame.getContentPane().revalidate();	
 			}
 		});
 		btnPaymentComp.setBounds(207, 230, 171, 29);
@@ -87,5 +106,7 @@ public class PaymentPanel extends JPanel {
 		JLabel lblAmountTendered = new JLabel("Amount Tendered :");
 		lblAmountTendered.setBounds(36, 120, 126, 16);
 		add(lblAmountTendered);	
+		
+		btnPaymentComp.setEnabled(false);
 	}
 }

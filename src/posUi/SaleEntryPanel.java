@@ -35,10 +35,11 @@ public class SaleEntryPanel extends JPanel {
 
 	private DefaultListModel<SaleLineItem> itemlistmodel;
 	private Sale currentSale = new Sale();
+	private JLabel lblUpcError;	
 	
 	JCheckBox taxfreechckbx;
 	Boolean hasError = false;
-	private JLabel lblUpcError;
+	JPanel parentPanel;
 	
 	/**
 	 * Create the panel.
@@ -48,14 +49,16 @@ public class SaleEntryPanel extends JPanel {
 	 */
 	public SaleEntryPanel(JFrame currentFrame, Store theStore, Session newSession) {	
 		setLayout(null);
-		//List
+		parentPanel = this;
+		
+		// List
 		
 		itemlistmodel = new DefaultListModel<SaleLineItem>();
 		JList<SaleLineItem> Itemlist = new JList<SaleLineItem>(itemlistmodel);
 		Itemlist.setBounds(18, 130, 311, 118);
 		add(Itemlist);
 		
-		//Check Box
+		// Check Box
 		
 		taxfreechckbx = new JCheckBox("Tax Free");
 		taxfreechckbx.addActionListener(new ActionListener() {
@@ -70,14 +73,14 @@ public class SaleEntryPanel extends JPanel {
 		taxfreechckbx.setBounds(350, 56, 128, 23);
 		add(taxfreechckbx);
 		
-		//Buttons
+		// Buttons
 		
 		JButton btnPayment = new JButton("Payment");
 		btnPayment.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if(!hasError) {
 					currentFrame.getContentPane().removeAll();
-					currentFrame.getContentPane().add(new PaymentPanel(currentFrame, theStore, currentSale));
+					currentFrame.getContentPane().add(new PaymentPanel(currentFrame, parentPanel, theStore, currentSale));
 					currentFrame.getContentPane().revalidate();
 				}
 			}
@@ -126,7 +129,7 @@ public class SaleEntryPanel extends JPanel {
 		btnEndSession.setBounds(182, 298, 117, 29);
 		add(btnEndSession);
 		
-		//Text Fields
+		// Text Fields
 		
 		itemField = new JTextField();
 		itemField.addActionListener(new ActionListener() {

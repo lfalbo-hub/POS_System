@@ -44,7 +44,7 @@ public class ItemListPanel extends JPanel {
 		
 		listModel.addAll(theStore.getItems().values());
 		
-		JList<Item> itemList = new JList(listModel);
+		JList<Item> itemList = new JList<Item>(listModel);
 		itemList.addListSelectionListener(new ListSelectionListener() {
 			public void valueChanged(ListSelectionEvent e) {
 				System.out.println("List Value Changed");
